@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calculadora Científica POO - Avanzada</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="calculator-grid mode-standard" data-calculator-container>
+    
+    <div class="output">
+      <div data-previous-operand class="previous-operand"></div>
+      <div data-current-operand class="current-operand">0</div>
+    </div>
+
+    <button data-mode-switch class="mode-switch">MODE</button> 
+    <button data-all-clear>AC</button>
+    <button data-delete>DEL</button>
+    <button data-operation>÷</button>
+    
+    <div class="mode-buttons scientific-buttons">
+      <button data-function="sin">sin</button>
+      <button data-function="cos">cos</button>
+      <button data-function="tan">tan</button>
+      <button data-number data-is-const="true" class="const">π</button>
+    </div>
+
+    <div class="mode-buttons geometry-buttons">
+      <button data-geometry="area-sq">Área □</button>
+      <button data-geometry="perim-sq">Perim. □</button>
+      <button data-geometry="area-circ">Área ⚪</button>
+      <button data-geometry="ft-to-m">ft → m</button>
+    </div>
+
+    <button data-number>7</button>
+    <button data-number>8</button>
+    <button data-number>9</button>
+    <button data-operation>×</button>
+
+    <button data-number>4</button>
+    <button data-number>5</button>
+    <button data-number>6</button>
+    <button data-operation>-</button>
+
+    <button data-number>1</button>
+    <button data-number>2</button>
+    <button data-number>3</button>
+    <button data-operation>+</button>
+
+    <button data-number>.</button>
+    <button data-number>0</button>
+    <button data-equals class="span-two">=</button>
+  </div>
+  
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Mensaje del Sistema</h2>
+        <span class="close-button">&times;</span>
+      </div>
+      <div id="history-content" class="modal-body">
+        <p>Aquí se mostrarán los resultados de las comparaciones lógicas.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="show-history">Ver Historial (Modal)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

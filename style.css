@@ -1,0 +1,139 @@
+/* --- Variables CSS --- */
+:root {
+  --grid-color: #000000; /* Nord Black */
+  background: linear-gradient(100deg, #540348, #3d0954, #14a7b4);   /* Nord Gray */
+  --output-color: #fafcff; /* Nord White */
+  --op-color: #e3d61d;   /* Nord Aqua (Operaciones) */
+  --eq-color: #75fb00;   /* Nord Green (Igual) */
+  --num-color: #ffffff;  /* Nord Light Gray (Números/Botones) */
+  --switch-color: #da1515; /* Nord Yellow (Modo) */
+  --shadow-color: rgba(255, 248, 248, 0.4);
+}
+
+/* --- Estilos Base --- */
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-color);
+  font-family: 'Arial', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* --- Calculadora GRID (Diseño original limpio) --- */
+.calculator-grid {
+  display: grid;
+  justify-content: center;
+  align-content: center;
+  /* 4 columnas de 100px */
+  grid-template-columns: repeat(4, 100px);
+  /* Altura de pantalla y filas de botones */
+  grid-template-rows: minmax(120px, auto) repeat(5, 80px);
+  padding: 20px;
+  border-radius: 12px;
+  background-color: var(--grid-color);
+  box-shadow: 0 10px 40px var(--shadow-color);
+}
+
+/* --- Botones Comunes --- */
+button {
+  cursor: pointer;
+  font-size: 2rem; /* Botones grandes */
+  border: none;
+  outline: none;
+  background-color: var(--num-color);
+  margin: 5px;
+  border-radius: 8px;
+  transition: all 0.1s ease-in-out;
+  box-shadow: 0 4px 0 #888; 
+}
+
+/* Efecto de click/presión */
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #888;
+}
+
+/* --- Estilos Específicos de Botón --- */
+.span-two {
+  grid-column: span 2;
+}
+[data-operation], [data-delete], [data-all-clear] {
+  background-color: var(--op-color);
+  color: var(--grid-color);
+}
+[data-equals] {
+  background-color: var(--eq-color);
+  color: var(--grid-color);
+}
+.mode-switch {
+  background-color: var(--switch-color) !important; 
+  font-size: 1.5rem !important;
+}
+.const {
+  background-color: #bf616a !important; /* Constantes PI */
+  color: white !important;
+}
+
+/* --- Pantalla de Salida (Output) --- */
+.output {
+  grid-column: 1 / -1;
+  background-color: var(--bg-color);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 10px;
+  word-wrap: break-word;
+  word-break: break-all;
+  border-radius: 8px;
+  margin: 5px;
+  box-shadow: inset 0 0 10px var(--shadow-color);
+}
+.previous-operand {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 1.5rem;
+}
+.current-operand {
+  color: var(--output-color);
+  font-size: 3rem; 
+  font-weight: bold;
+}
+
+/* --- CONTENEDORES DE BOTONES PARA MODOS (Ahora ocultamos filas completas) --- */
+.mode-buttons {
+  /* Ocupan las 4 columnas de la rejilla */
+  grid-column: 1 / -1;
+  display: contents; /* No afecta el diseño principal de la rejilla */
+}
+
+.mode-buttons button {
+  /* Botones dentro de los contenedores de modo son más pequeños para caber más */
+  font-size: 1.15rem; 
+  padding: 5px;
+  height: 60px; /* Reducimos la altura para las filas de funciones */
+}
+
+/* Inicialmente ocultamos los contenedores de botones extra (serán controlados por JS/CSS) */
+.scientific-buttons, .geometry-buttons {
+    display: none;
+}
+
+/* Clases JS para mostrar/ocultar */
+.mode-scientific .scientific-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 botones por fila */
+    gap: 5px;
+    margin: 5px;
+}
+.mode-geometry .geometry-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 botones por fila */
+    gap: 5px;
+    margin: 5px;
+}
+
+/* --- VENTANA MODAL (Mantenida) --- */
+/* ... (Estilos del modal son los mismos) ... */
